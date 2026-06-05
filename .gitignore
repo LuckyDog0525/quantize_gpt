@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+
+artifacts/
+sim/outputs/
+
+# Local reference files that are not needed for the RTL prototype.
+UROP.pdf
+PTQ_GPT2.ipynb
