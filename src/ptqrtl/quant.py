@@ -7,8 +7,6 @@ import numpy as np
 
 @dataclass(frozen=True)
 class QuantizedTensor:
-    """Signed symmetric quantization result."""
-
     q: np.ndarray
     scale: float
     zero_point: int
@@ -16,13 +14,6 @@ class QuantizedTensor:
 
 
 def symmetric_quantize(values: np.ndarray, num_bits: int = 8) -> QuantizedTensor:
-    """Quantize FP32 values to signed symmetric integers.
-
-    For 8-bit quantization this uses the range [-127, 127]. The -128 value is
-    intentionally left unused, which is common for symmetric weight/activation
-    quantization.
-    """
-
     if num_bits < 2:
         raise ValueError("num_bits must be at least 2")
 
@@ -36,8 +27,6 @@ def symmetric_quantize(values: np.ndarray, num_bits: int = 8) -> QuantizedTensor
 
 
 def dot_product_acc_int32(x_q: np.ndarray, w_q: np.ndarray) -> np.int32:
-    """Compute the RTL golden signed INT8 dot product with INT32 accumulation."""
-
     x_i32 = np.asarray(x_q, dtype=np.int32)
     w_i32 = np.asarray(w_q, dtype=np.int32)
     if x_i32.shape != w_i32.shape:
@@ -46,7 +35,4 @@ def dot_product_acc_int32(x_q: np.ndarray, w_q: np.ndarray) -> np.int32:
 
 
 def dequantize_dot_acc(acc: int, x_scale: float, w_scale: float) -> float:
-    """Convert an INT32 dot-product accumulator back to an FP32 approximation."""
-
     return float(acc) * float(x_scale) * float(w_scale)
-

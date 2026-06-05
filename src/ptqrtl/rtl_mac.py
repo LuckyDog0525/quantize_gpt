@@ -55,8 +55,6 @@ def _assert_cocotb_passed(results_xml: Path) -> None:
 
 
 def build_mac8_sim(build_dir: str | Path = "sim/cocotb_build/mac8_stream") -> Path:
-    """Compile the MAC8 RTL and return the generated vvp path."""
-
     build_path = ROOT / build_dir
     build_path.mkdir(parents=True, exist_ok=True)
     vvp_file = build_path / "int8_mac8_stream.vvp"
@@ -82,8 +80,6 @@ def export_mac8_call_vectors(
     vector_dir: str | Path,
     include_golden: bool = True,
 ) -> dict:
-    """Export one packed MAC8 dot-product call for cocotb."""
-
     x = np.asarray(x_q, dtype=np.int8).reshape(-1)
     w = np.asarray(w_q, dtype=np.int8).reshape(-1)
     if x.shape != w.shape:
@@ -124,8 +120,6 @@ def run_mac8_dot_product(
     rebuild: bool = False,
     verbose: bool = False,
 ) -> int:
-    """Run one signed INT8 dot product on the MAC8 RTL and return acc_out."""
-
     vector_path = ROOT / vector_dir
     export_mac8_call_vectors(x_q, w_q, vector_path, include_golden=True)
 

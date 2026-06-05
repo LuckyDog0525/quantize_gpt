@@ -28,16 +28,6 @@ def score_lm_head_candidates_with_rtl(
     rebuild_first: bool = False,
     verbose: bool = False,
 ) -> list[RtlCandidateScore]:
-    """Score selected lm_head rows with the RTL MAC8 dot-product accelerator.
-
-    This computes candidate logits as:
-
-        hidden[last] dot lm_head_weight[token_id]
-
-    The multiplication/accumulation itself is executed by SystemVerilog through
-    cocotb. Python handles quantization, scaling, and candidate selection.
-    """
-
     hidden = np.asarray(hidden_fp32, dtype=np.float32).reshape(-1)
     weights = np.asarray(lm_head_weight_fp32, dtype=np.float32)
     if weights.ndim != 2:

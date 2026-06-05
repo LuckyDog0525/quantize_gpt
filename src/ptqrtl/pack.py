@@ -7,12 +7,6 @@ import numpy as np
 
 @dataclass(frozen=True)
 class PackedInt8Words:
-    """Packed INT8 stream.
-
-    Each 64-bit word contains eight signed INT8 values. Lane 0 is stored in the
-    least significant byte, lane 7 in the most significant byte.
-    """
-
     words: np.ndarray
     original_length: int
     padded_length: int
@@ -20,8 +14,6 @@ class PackedInt8Words:
 
 
 def pack_int8_to_words(values: np.ndarray, lanes: int = 8) -> PackedInt8Words:
-    """Pack signed INT8 values into unsigned 64-bit words."""
-
     if lanes != 8:
         raise ValueError("Only 8 lanes are currently supported for 64-bit words")
 
@@ -48,8 +40,6 @@ def pack_int8_to_words(values: np.ndarray, lanes: int = 8) -> PackedInt8Words:
 
 
 def unpack_words_to_int8(words: np.ndarray, original_length: int | None = None) -> np.ndarray:
-    """Unpack 64-bit words back to signed INT8 values."""
-
     unpacked = []
     for word in np.asarray(words, dtype=np.uint64).reshape(-1):
         raw_word = int(word)
@@ -63,4 +53,3 @@ def unpack_words_to_int8(words: np.ndarray, original_length: int | None = None) 
     if original_length is not None:
         arr = arr[:original_length]
     return arr
-

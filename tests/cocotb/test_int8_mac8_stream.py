@@ -33,8 +33,6 @@ def _read_golden(path: Path) -> int | None:
 
 @cocotb.test()
 async def mac8_stream_matches_python_golden(dut):
-    """Drive 64-bit packed INT8 words into the RTL and compare acc_out."""
-
     vectors_dir = Path(
         os.environ.get("PTQRTL_VECTOR_DIR", ROOT / "artifacts" / "vectors" / "mac8_stream")
     )

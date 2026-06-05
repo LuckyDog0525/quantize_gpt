@@ -36,13 +36,6 @@ def export_gpt2_layer_weight_int8(
     output_dir: str | Path = "artifacts/quantized/gpt2_int8/layers",
     force: bool = False,
 ) -> dict:
-    """Quantize one GPT-2 Conv1D/Linear weight and export packed INT8 words.
-
-    This is a scaffold for the next phase: extracting real GPT-2 parameters for
-    the RTL matrix-vector engine. It exports weights in (out_features,
-    in_features) layout.
-    """
-
     safe_layer_name = layer_name.replace(".", "_")
     out_dir = Path(output_dir) / safe_layer_name
     manifest_path = out_dir / "manifest.json"

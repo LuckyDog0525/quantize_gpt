@@ -11,8 +11,6 @@ from .quant import dequantize_dot_acc, dot_product_acc_int32, symmetric_quantize
 
 
 def export_dot_product_vectors(config: dict) -> dict:
-    """Generate FP32 vectors, quantize them, and export RTL test vectors."""
-
     length = int(config["length"])
     seed = int(config.get("seed", 0))
     num_bits = int(config.get("num_bits", 8))
@@ -63,8 +61,6 @@ def export_dot_product_vectors(config: dict) -> dict:
 
 
 def export_mac8_stream_vectors(config: dict) -> dict:
-    """Export vectors for the 64-bit streaming 8-lane MAC accelerator."""
-
     manifest = export_dot_product_vectors(config)
     output_dir = Path(config.get("output_dir", "artifacts/vectors/mac8_stream"))
 

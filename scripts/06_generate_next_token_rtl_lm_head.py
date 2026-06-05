@@ -42,8 +42,6 @@ def _load_torch_transformers():
 
 
 def _load_model_and_tokenizer(model_name: str, GPT2LMHeadModel, GPT2TokenizerFast):
-    """Prefer cached local files, then fall back to online loading."""
-
     try:
         tokenizer = GPT2TokenizerFast.from_pretrained(model_name, local_files_only=True)
         model = GPT2LMHeadModel.from_pretrained(
