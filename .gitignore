@@ -5,7 +5,10 @@ pytest-cache-files-*/
 
 artifacts/
 sim/outputs/
+sim/cocotb_build/
 
 # Local reference files that are not needed for the RTL prototype.
 UROP.pdf
 PTQ_GPT2.ipynb
+UROP*.docx
+tools/fill_urop_report.py

@@ -5,7 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .mem import write_memh_signed
+from .mem import write_memh_signed, write_memh_unsigned
+from .pack import pack_int8_to_words
 from .quant import dequantize_dot_acc, dot_product_acc_int32, symmetric_quantize
 
 
@@ -60,3 +61,47 @@ def export_dot_product_vectors(config: dict) -> dict:
 
     return manifest
 
+
+def export_mac8_stream_vectors(config: dict) -> dict:
+    """Export vectors for the 64-bit streaming 8-lane MAC accelerator."""
+
+    manifest = export_dot_product_vectors(config)
+    output_dir = Path(config.get("output_dir", "artifacts/vectors/mac8_stream"))
+
+    x_q = np.asarray([
+        int(line.strip(), 16) for line in (output_dir / "x.mem").read_text(encoding="ascii").splitlines()
+    ], dtype=np.uint8).view(np.int8)
+    w_q = np.asarray([
+        int(line.strip(), 16) for line in (output_dir / "w.mem").read_text(encoding="ascii").splitlines()
+    ], dtype=np.uint8).view(np.int8)
+
+    lanes = int(config.get("lanes", 8))
+    x_packed = pack_int8_to_words(x_q, lanes=lanes)
+    w_packed = pack_int8_to_words(w_q, lanes=lanes)
+
+    write_memh_unsigned(output_dir / "x_words.mem", x_packed.words, width_bits=64)
+    write_memh_unsigned(output_dir / "w_words.mem", w_packed.words, width_bits=64)
+
+    manifest.update(
+        {
+            "lanes": lanes,
+            "word_bits": 64,
+            "num_words": int(x_packed.words.size),
+            "padded_length": x_packed.padded_length,
+            "packing": {
+                "format": "int8x8_little_lane",
+                "lane_0": "bits[7:0]",
+                "lane_7": "bits[63:56]",
+            },
+            "files": {
+                **manifest["files"],
+                "x_words_mem": str(output_dir / "x_words.mem"),
+                "w_words_mem": str(output_dir / "w_words.mem"),
+            },
+        }
+    )
+
+    with (output_dir / "manifest.json").open("w", encoding="ascii") as f:
+        json.dump(manifest, f, indent=2)
+
+    return manifest

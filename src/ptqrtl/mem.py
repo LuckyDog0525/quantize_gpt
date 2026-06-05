@@ -22,6 +22,19 @@ def write_memh_signed(path: str | Path, values: np.ndarray, width_bits: int) -> 
             f.write(_twos_complement_hex(int(value), width_bits) + "\n")
 
 
+def write_memh_unsigned(path: str | Path, values: np.ndarray, width_bits: int) -> None:
+    """Write unsigned integer values as one hex word per line for $readmemh."""
+
+    out = Path(path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    width_hex = width_bits // 4
+    mask = (1 << width_bits) - 1
+    flat = np.asarray(values).reshape(-1)
+    with out.open("w", encoding="ascii") as f:
+        for value in flat:
+            f.write(f"{int(value) & mask:0{width_hex}x}\n")
+
+
 def read_memh_signed(path: str | Path, width_bits: int, dtype=np.int32) -> np.ndarray:
     """Read a signed two's-complement memh file."""
 
@@ -38,4 +51,3 @@ def read_memh_signed(path: str | Path, width_bits: int, dtype=np.int32) -> np.nd
                 raw -= full
             values.append(raw)
     return np.asarray(values, dtype=dtype)
-

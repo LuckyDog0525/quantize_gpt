@@ -1,0 +1,10 @@
+{
+  "length": 64,
+  "seed": 2026,
+  "x_range": [-1.0, 1.0],
+  "w_range": [-0.5, 0.5],
+  "num_bits": 8,
+  "lanes": 8,
+  "output_dir": "artifacts/vectors/mac8_stream"
+}
+
